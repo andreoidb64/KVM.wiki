@@ -1,0 +1,47 @@
+Welcome to the KVM wiki!
+
+1. ...
+2. ...
+3. ...
+4. ...
+5. DM-Multipath Setup Overview (see https://help.ubuntu.com/lts/serverguide/device-mapper-multipathing.html).
+DM-Multipath includes compiled-in default settings that are suitable for common multipath configurations. Setting up DM-multipath is often a simple procedure. The basic procedure for configuring your system with DM-Multipath is as follows:
+
+Install the packages _**multipath-tools**_ (and _**multipath-tools-boot**_ if you need to boot from multipath device; I don't need it).
+
+<pre> root@kvmserver:~# apt install multipath-tools </pre>
+
+Create an empty config file, /etc/multipath.conf, that re-defines the following
+
+If necessary, edit the multipath.conf configuration file to modify default values and save the updated file.
+
+Start the multipath daemon
+
+Update initial ramdisk (??? probably if you need to boot from multipath device; I don't need it).
+
+For detailed setup instructions for multipath configuration see Section, Setting Up DM-Multipath.
+
+_**A basic**_ /etc/multipath.conf _**need not even exist!**_ 
+<br>When multipath is run without an accompanying /etc/multipath.conf, it draws from it's internal database to find a suitable configuration, it also draws from it's internal blacklist.
+
+If after running _**multipath -ll**_ without a config file, no multipaths are discovered, one must proceed to increase the verbosity to discover why a multipath was not created.
+<br>Consider referencing the SAN vendor's documentation, the multipath example config files found in /usr/share/doc/multipath-tools/examples, and the live multipathd database:
+
+<pre># echo 'show config' | multipathd -k > multipath.conf-live</pre>
+
+and restart multipathd:
+
+</pre># systemctl restart multipath-tools.service</pre>
+
+Now the "show config" command will return the live database.
+
+So far I didnt use /etc/multipath.conf and use default system values.
+
+Just add an entry to /dev/fstab as:
+</pre>
+....
+/dev/mapper/3600d0231000be73843ce43536d7953ba-part1 /Storage0Lun0 ext3    errors=remount-ro 0       2
+</pre>
+
+
+
