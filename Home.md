@@ -38,7 +38,7 @@ Now the "show config" command will return the live database.
 So far I didnt use /etc/multipath.conf and use default system values.
 
 Just add an entry to /dev/fstab as:
-</pre>
+<pre>
 ....
 /dev/mapper/3600d0231000be73843ce43536d7953ba-part1 /Storage0Lun0 ext3    errors=remount-ro 0       2
 </pre>
