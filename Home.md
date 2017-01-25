@@ -1,9 +1,9 @@
 Welcome to the KVM wiki!
 
-1. ...
-2. ...
-3. ...
-4. ...
+1. ...todo
+2. ...todo
+3. ...todo
+4. ...todo
 5. DM-Multipath Setup Overview (see https://help.ubuntu.com/lts/serverguide/device-mapper-multipathing.html).
 DM-Multipath includes compiled-in default settings that are suitable for common multipath configurations. Setting up DM-multipath is often a simple procedure. The basic procedure for configuring your system with DM-Multipath is as follows:
 
@@ -42,6 +42,11 @@ Just add an entry to /dev/fstab as:
 ....
 /dev/mapper/3600d0231000be73843ce43536d7953ba-part1 /Storage0Lun0 ext3    errors=remount-ro 0       2
 </pre>
-
-
+6. ...todo Create new VM
+7. Migrate a Windows VM from VMware (vSphere, Workstation, Player) to KVM:
+<br> see https://platform9.com/support/migrate­a­windows­vm­from­vsphere­to­kvm/
+<br> Should you convert VMDK file, you can use **"qemu-img"** command (use "man qemu-img" to see the full options) e.g.:
+<pre>
+# qemu-img convert -f vmdk -O qcow2 Disk0.vmdk Disk0.qcow2
+</pre> 
 
