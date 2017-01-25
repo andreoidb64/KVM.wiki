@@ -45,8 +45,10 @@ Just add an entry to /dev/fstab as:
 6. ...todo Create new VM
 7. Migrate a Windows VM from VMware (vSphere, Workstation, Player) to KVM:
 <br> see https://platform9.com/support/migrate­a­windows­vm­from­vsphere­to­kvm/
-<br> Should you convert VMDK file, you can use **"qemu-img"** command (use "man qemu-img" to see the full options) e.g.:
+<br> After virtio driver setup, should you convert VMDK file, you can use **"qemu-img"** command
+<br> (use "man qemu-img" to see the full options) e.g.:
 <pre>
 # qemu-img convert -f vmdk -O qcow2 Disk0.vmdk Disk0.qcow2
-</pre> 
+</pre>
+
 
