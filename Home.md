@@ -56,4 +56,22 @@ Just add an entry to /dev/fstab as:
 <pre>
 # qemu-img convert -f vmdk -O qcow2 Disk0.vmdk Disk0.qcow2
 </pre>
+<i>
+<u>NOTE:</u>
+<br> "qemu-img convert" can handles a lot of formats! Sometimes I also used it to convert VMware disk image to Hyper-V.
+<br>
+<br> Should you get this Windows mount error message:
+</i>
+<pre>
+Attach VHD gives an error:
+   The requested operation could not be completed due to a virtual disk
+system limitation. Virtual hard disk files must be uncompressed and unencrypted and must not be sparse.
+</pre>
+<i>
+... Try "qemu-img" convert with below options:
+</i>
+<pre>
+# qemu-img convert -f vmdk -o subformat=fixed,force_size -O vpc -p Disk2.vmdk Disk2.vhd
+</pre>
+
 
