@@ -65,13 +65,13 @@ Just add an entry to /dev/fstab as:
 <pre>
 Attach VHD gives an error:
    The requested operation could not be completed due to a virtual disk
-system limitation. Virtual hard disk files must be uncompressed and unencrypted and must not be sparse.
+system limitation. Virtual hard disk files must be uncompressed and unencrypted and <u>must not be sparse</u>.
 </pre>
 <i>
 ... Try "qemu-img" convert with below options:
 </i>
 <pre>
-# qemu-img convert -f vmdk -o subformat=fixed,force_size -O vpc -p Disk2.vmdk Disk2.vhd
+# qemu-img convert -S 0 -f vmdk -O vpc -p Disk2.vmdk Disk2.vhd
 </pre>
 
 
